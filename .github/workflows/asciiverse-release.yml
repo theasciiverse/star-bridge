@@ -8,6 +8,8 @@
 # runner cross-builds every target and the Linux binaries are static (named
 # musl, the target av looks for first).
 
+# Public since December 24, 2026.
+
 name: asciiverse-release
 
 on:

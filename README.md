@@ -61,7 +61,7 @@ starbridge --scenario sandbox   # training run: the contact doesn't fight back
 ```
 
 > [!TIP]
-> Use a terminal of at least **100×32**. At **110 columns** or wider, the forecast sits beside the report board.
+> Use a terminal of at least **100×30**. At **110 columns** or wider, the forecast sits beside the report board.
 
 ### ⭐ As captain
 

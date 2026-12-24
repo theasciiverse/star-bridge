@@ -6,6 +6,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/ashahide/star-bridge/internal/game"
+	"github.com/ashahide/star-bridge/internal/session"
 )
 
 type screen int
@@ -47,6 +48,7 @@ func NewRootWithGame(g *game.Game) *Root {
 }
 
 func (r *Root) startGame(g *game.Game) {
+	session.Info("game", "scenario", g.Scenario, "role", g.Role.Short(), "seed", g.Seed)
 	r.bridge = New(g)
 	r.bridge.width, r.bridge.height = r.width, r.height
 	r.screen = screenBridge

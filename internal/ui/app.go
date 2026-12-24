@@ -14,6 +14,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 
 	"github.com/ashahide/star-bridge/internal/game"
+	"github.com/ashahide/star-bridge/internal/session"
 	"github.com/ashahide/star-bridge/internal/shell"
 )
 
@@ -183,6 +184,7 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
 		m.width, m.height = msg.Width, msg.Height
+		session.Debug("size", "cols", msg.Width, "rows", msg.Height)
 	case tea.KeyPressMsg:
 		return m, m.handleKey(msg)
 	case streamTick:
@@ -201,6 +203,7 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m *Model) handleKey(k tea.KeyPressMsg) tea.Cmd {
 	hist := m.shell.History
+	session.Debug("key", "key", k.String())
 	switch k.String() {
 	case "ctrl+c":
 		return tea.Quit
@@ -357,7 +360,11 @@ func (m *Model) submit() tea.Cmd {
 	m.finishStream()
 	m.dashPrev, m.panePrev = m.dashShown, m.paneShown
 	m.println(shell.Echo, m.prompt()+line)
+	session.Info("order", "role", m.game.Role.Short(), "tick", m.game.Tick, "line", line)
 	res := m.shell.Exec(line)
+	for _, l := range res.Lines {
+		session.Info("log", "text", l.Text)
+	}
 	if res.Clear {
 		m.output = nil
 	}
@@ -446,7 +453,7 @@ const (
 
 const (
 	forecastWide  = 110 // main column width for side-by-side
-	forecastTall  = 32  // console height for stacking
+	forecastTall  = 30  // console height for stacking
 	forecastLines = 5   // inner lines of a stacked forecast
 )
 

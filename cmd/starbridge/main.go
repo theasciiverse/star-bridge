@@ -12,6 +12,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/ashahide/star-bridge/internal/game"
+	"github.com/ashahide/star-bridge/internal/session"
 	"github.com/ashahide/star-bridge/internal/ui"
 )
 
@@ -46,6 +47,7 @@ func main() {
 	flag.Visit(func(f *flag.Flag) {
 		explicit = explicit || f.Name == "role" || f.Name == "seed" || f.Name == "scenario"
 	})
+	session.Info("start", "version", resolveVersion())
 	model := ui.NewRoot()
 	if explicit {
 		if *seed == 0 {
@@ -60,6 +62,7 @@ func main() {
 	}
 
 	if _, err := tea.NewProgram(model).Run(); err != nil {
+		session.Error("program", "err", err)
 		fmt.Fprintln(os.Stderr, "starbridge:", err)
 		os.Exit(1)
 	}

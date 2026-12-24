@@ -1,0 +1,47 @@
+schema_version = 1
+id = "star-bridge"
+kind = "game"
+title = "Star Bridge"
+description = "One seat on a starship's bridge, a raider coasting in the dark, and officers waiting for your word. Type your orders. Every one of them costs time."
+year = 2026
+license = "Apache-2.0"
+repo = "theasciiverse/star-bridge"
+provenance = "Andy Shahidehpour started the project on December 6, 2026, with a design document and the first pieces of the physics."
+changes = "PATCHES.md"
+topics = ["space", "sci-fi", "command-line", "turn-based", "physics", "tactics", "crew", "go"]
+genre = "simulation"
+new = true
+
+[developer]
+name = "Asciiverse"
+url = "https://asciiverse.sh"
+
+# v0.7.3 (December 8, 2026); PATCHES.md in theasciiverse/star-bridge
+[upstream]
+name = "Andy Shahidehpour"
+url = "https://github.com/ashahide/star-bridge"
+git = "https://github.com/ashahide/star-bridge"
+
+# it writes no files; --role, --seed and --scenario skip the menu;
+# LOG_LEVEL=info logs to stderr
+[exec]
+game = "starbridge"
+args = []
+
+# below 30 rows the forecast folds away (Ctrl+F shows it); it runs from 70x20
+[min_terminal]
+cols = 80
+rows = 24
+
+[requires]
+utf8 = true
+color = "truecolor"
+mouse = false
+
+# 100x30, asciiverse/record-preview.sh: Picket Duty as captain, seed 5
+[media]
+cast = "asciiverse/star-bridge.cast"
+thumbnail_at = 30.0
+
+[release]
+source = "github"
